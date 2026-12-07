@@ -72,6 +72,8 @@ methods <- list(
 )
 
 ## Plot colors
-colors <- palette()[c(2, 4, 3, 6, 7, 5)]
+## Okabe-Ito colourblind-safe palette: vermillion, blue, bluish green,
+## reddish purple, orange, sky blue
+colors <- c("#D55E00", "#0072B2", "#009E73", "#CC79A7", "#E69F00", "#56B4E9")
 sec_colors <- c("black", "grey62")
 background_colors <- c("#E2E2E2", "#F5F5F5")

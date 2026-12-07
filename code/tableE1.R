@@ -32,8 +32,15 @@ tab <- res %>%
     abs_truth = abs(truth),
     covered = lower <= truth & upper >= truth
   ) %>%
+  ## Coverage within each dataset, then the mean across datasets with its
+  ## Monte Carlo standard error (SD across datasets / sqrt(# of datasets))
+  group_by(method, abs_truth, iteration) %>%
+  summarise(coverage = mean(covered), .groups = "drop") %>%
   group_by(method, abs_truth) %>%
-  summarise(coverage = glue("{round(mean(covered), 3)*100}%"), .groups = "drop") %>%
+  summarise(
+    coverage = sprintf("%.1f%% (%.2f)", mean(coverage) * 100, sd(coverage) / sqrt(n()) * 100),
+    .groups = "drop"
+  ) %>%
   pivot_wider(names_from = method, values_from = coverage)
 
 

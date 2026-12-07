@@ -62,8 +62,8 @@ ggplot2::ggplot() +
     linewidth = 1.2, na.rm = TRUE
   ) +
   ggplot2::scale_color_manual(values = c(
-    "Negative" = "red",
-    "Positive" = "blue"
+    "Negative" = "#D55E00",
+    "Positive" = "#0072B2"
   )) +
   ggplot2::facet_wrap(~zj, labeller = label_bquote(mu == .(zj)), nrow = 2) +
   ggplot2::guides(color = "none") +

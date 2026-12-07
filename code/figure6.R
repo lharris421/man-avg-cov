@@ -65,7 +65,7 @@ for (i in 1:length(unique(results$method))) {
     ungroup() %>%
     ggplot() +
     geom_errorbar(aes(x = xorder, ymin = lower, ymax = upper, color = covered, width = 0)) +
-    scale_color_manual(values = c("TRUE" = "black", "FALSE" = "red")) +
+    scale_color_manual(values = c("TRUE" = "black", "FALSE" = "#D55E00")) +
     geom_hline(aes(yintercept = truth), color = "gold", linetype = "dashed") +
     theme_minimal() +
     xlab("") +

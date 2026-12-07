@@ -41,10 +41,15 @@ ps <- lapply(ps, function(x) if (!is.null(x)) {x / max(abs(x))})
 table_results <- results %>%
   rename(Distribution = distribution) %>%
   mutate(covered = lower <= truth & truth <= upper) %>%
+  ## Average coverage within each dataset, then the mean across datasets with
+  ## its Monte Carlo standard error (SD across datasets / sqrt(# of datasets))
+  group_by(Distribution, method, n, iteration) %>%
+  summarise(coverage = mean(covered), .groups = "drop") %>%
   group_by(Distribution, method, n) %>%
-  summarise(coverage = mean(covered)) %>%
+  summarise(se = sd(coverage) / sqrt(n()), coverage = mean(coverage)) %>%
   ungroup() %>%
-  mutate(coverage = sprintf("%.1f%%", coverage * 100)) %>%
+  mutate(coverage = sprintf("%.1f%% (%.2f)", coverage * 100, se * 100)) %>%
+  dplyr::select(!se) %>%
   pivot_wider(names_from = n, values_from = coverage) %>%
   mutate(
     ` ` = "",

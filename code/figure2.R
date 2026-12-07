@@ -85,10 +85,10 @@ threshold <- 1 - (alpha / 100)
 
 # Plot using ggplot2
 p2 <- ggplot(data, aes(x = theta_values)) +
-  geom_line(aes(y = coverage_probs), color = "green3") +  # Line for coverage_probs
+  geom_line(aes(y = coverage_probs), color = "#009E73") +  # Line for coverage_probs
   geom_ribbon(aes(ymin = 0, ymax = prior_dens_scaled), fill = "grey", alpha = 0.5) +  # Shaded region for prior_dens
   geom_hline(yintercept = threshold, color = "black") +  # Horizontal line at 1 - alpha
-  geom_hline(yintercept = coverage_avg, color = "green3", linetype = "dashed") +  # Horizontal line for weighted avg
+  geom_hline(yintercept = coverage_avg, color = "#009E73", linetype = "dashed") +  # Horizontal line for weighted avg
   labs(x = expression(theta), y = "Coverage Probability") +
   ylim(0, 1) +  # Set y-axis limits
   theme_minimal()  # Minimal theme for clarity

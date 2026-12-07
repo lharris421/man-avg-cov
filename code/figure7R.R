@@ -89,18 +89,41 @@ p2 <- results_per_sim %>%
   guides(color = "none") +
   scale_x_discrete(labels = wrap)
 
-p3 <- results %>%
+## Median width. The axis is cut at width_limit; a bar taller than that is drawn
+## up to the limit and finished with an upward arrow tip to show it continues.
+width_limit <- 30
+tip_height <- 3
+widths <- results %>%
   mutate(width = upper - lower) %>%
   group_by(method, n) %>%
   summarise(width = median(width, na.rm = TRUE)) %>%
-  ungroup() %>%
-  ggplot(aes(x = method, y = width, fill = n)) +
+  ungroup()
+
+## Horizontal centre of each dodged bar: methods sit at 1, 2, ... and the bars
+## for the sample sizes share a total width of 0.9 around each.
+bar_width <- 0.9 / nlevels(widths$n)
+tips <- widths %>%
+  filter(width > width_limit) %>%
+  mutate(
+    centre = as.integer(factor(method, levels = sort(unique(widths$method)))) +
+      (as.integer(n) - (nlevels(n) + 1) / 2) * bar_width,
+    bar = paste(method, n)
+  ) %>%
+  reframe(
+    x = centre + c(-0.5, 0, 0.5) * bar_width,
+    y = width_limit + c(0, tip_height, 0),
+    .by = c(bar, n)
+  )
+
+p3 <- widths %>%
+  ggplot(aes(x = method, y = pmin(width, width_limit), fill = n)) +
   geom_col(position = "dodge") +
+  geom_polygon(data = tips, aes(x = x, y = y, group = bar, fill = n), inherit.aes = FALSE, show.legend = FALSE) +
   fill_scale +
   ylab(expression(`Med Width`)) +
   xlab("Method") +
   theme_minimal() +
-  coord_cartesian(ylim = c(0, 30)) +
+  scale_y_continuous(breaks = seq(0, width_limit, by = 10)) +
   scale_x_discrete(labels = wrap)
 
 
