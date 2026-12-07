@@ -40,6 +40,7 @@ final_plot <- coverage_data %>%
   facet_wrap(method~n, as.table = FALSE, labeller = label_bquote(n == .(results_lookup$n[n])), nrow = 1) +
   labs(x = expression(rho), y = "Coverage Rate") +
   theme_minimal() +
+  scale_fill_manual(values = colors) +
   theme(legend.position = "none") +
   geom_hline(yintercept = 1 - (alpha / 100)) +
   coord_cartesian(ylim = c(0.75, 1))
