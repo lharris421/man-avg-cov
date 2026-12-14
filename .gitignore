@@ -50,3 +50,6 @@ data/*.rds
 
 # Sample order needed by code/scripts/brca1.R to regenerate the full matrix.
 !data/brca1_samples.txt
+
+# Working notes on declined reviewer comments.
+reviews-declined.md
